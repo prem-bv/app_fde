@@ -10,3 +10,6 @@ class EmployeeCreate(BaseModel):
 
 class EmployeeResponse(EmployeeCreate):
     id: int
+
+class EmployeeUpdate(EmployeeCreate):
+    pass

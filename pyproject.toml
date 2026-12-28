@@ -5,6 +5,7 @@ description = "Employee Management API using FastAPI"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "alembic>=1.20.1",
     "email-validator>=2.4.0",
     "fastapi[standard]>=0.168.3",
     "psycopg[binary]>=3.3.10",
