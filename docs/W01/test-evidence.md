@@ -1,4 +1,3 @@
-
 # FDE W01 - Automated Test Evidence
 
 ## 1. Project Information
@@ -39,4 +38,4 @@ Failed: 0
 ## 5. Test Isolation
 
 Automated tests use an isolated in-memory SQLite
-database configured through
+database configured through`uv pip install azure-ai-projects azure-ai-inference azure-identity openai langchain langgraph langchain-openai qdrant-client sentence-transformers mcp langfuse ragas`

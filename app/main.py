@@ -6,7 +6,8 @@ app = FastAPI(
     title=settings.APP_NAME,
     description="REST API for managing employees",
     version="1.0.0",
-    debug=settings.DEBUG)
+    debug=settings.DEBUG
+)
 
 app.include_router(router)
 

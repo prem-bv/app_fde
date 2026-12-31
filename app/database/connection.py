@@ -8,7 +8,7 @@ BASE_DIR = Path(__file__).resolve().parents[2]
     
 DATABASE_URL = f"sqlite:///{(BASE_DIR / 'employee_management.db').as_posix()}"
 
-engine = create_engine(settings.DATABASE_URL,connect_args={"check_same_thread": False})
+engine = create_engine(settings.DATABASE_URL,pool_pre_ping=True)
 
 SessionLocal = sessionmaker(
     bind=engine,

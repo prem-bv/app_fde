@@ -1,4 +1,3 @@
-
 # W01 - Technical Decisions
 
 ## 1. Application Framework
@@ -9,7 +8,61 @@ Reason:
 FastAPI supports REST API development, Pydantic
 validation and automatic OpenAPI documentation.
 
-## 2. Database
+## 2. Database Selection and Migration
+
+### Initial Decision: SQLite
+
+SQLite was initially selected because PostgreSQL
+administrator credentials were unavailable.
+
+SQLite allowed development without administrator
+permissions or a separate database server.
+
+### Updated Decision: PostgreSQL 16
+
+The application was migrated to PostgreSQL 16
+after creating a separate local database cluster.
+
+### PostgreSQL Configuration
+
+- Host: 127.0.0.1
+- Port: 5433
+- Database: employee_management
+- Application User: employee_app
+- Administrator: fde_dev
+
+### Reason for Migration
+
+- Better alignment with enterprise database practices.
+- Supports concurrent database operations.
+- Provides role-based database permissions.
+- Supports future application expansion.
+
+### Implementation
+
+- Psycopg 3 provides PostgreSQL connectivity.
+- SQLAlchemy manages database operations.
+- Alembic creates and updates database tables.
+- Pydantic Settings loads database configuration.
+
+### Testing Strategy
+
+- PostgreSQL is used for application development.
+- SQLite remains the isolated automated test database.
+- Eight automated Pytest tests passed.
+- CRUD operations were verified through Swagger
+  and pgAdmin 4.
+
+### Trade-offs
+
+- PostgreSQL requires a running database server.
+- Database credentials must be managed securely.
+- SQLite tests do not fully verify PostgreSQL-specific behavior.
+
+### Future Improvement
+
+Add PostgreSQL integration tests and automated
+database startup for local developmen
 
 Decision: SQLite
 
